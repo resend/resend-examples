@@ -3,7 +3,7 @@
 	"type": "module",
 	"devDependencies": {
 		"@ai-sdk/openai": "^4.0.0",
-		"@biomejs/biome": "2.6.9",
+		"@biomejs/biome": "2.6.10",
 		"@e2e-dev/core": "^0.24.0",
 		"@e2e-dev/web": "^0.16.1",
 		"@types/node": "^26.6.7",
