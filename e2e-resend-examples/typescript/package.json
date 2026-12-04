@@ -4,12 +4,12 @@
 	"devDependencies": {
 		"@ai-sdk/openai": "^4.0.0",
 		"@biomejs/biome": "2.6.9",
-		"@e2e-dev/core": "^0.24.0",
-		"@e2e-dev/web": "^0.16.1",
+		"@e2e-dev/core": "^0.26.1",
+		"@e2e-dev/web": "^0.17.2",
 		"@types/node": "^26.6.7",
 		"@types/react": "19.3.1",
 		"ai": "^7.0.0",
-		"e2e": "^0.24.0",
+		"e2e": "^0.26.1",
 		"typescript": "^7.0.2",
 		"zod": "^4.1.8"
 	},

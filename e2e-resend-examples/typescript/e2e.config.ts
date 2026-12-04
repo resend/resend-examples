@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { web } from "@e2e-dev/web";
 import type { E2EConfig } from "e2e";
+import { registerProviderKey } from "e2e/agent";
 import { chatgpt } from "e2e/oauth/chatgpt";
 
 // The tests read RESEND_API_KEY and E2E_INBOX_ADDRESS to look up the codes
@@ -8,6 +9,10 @@ import { chatgpt } from "e2e/oauth/chatgpt";
 if (existsSync(".env")) {
 	process.loadEnvFile(".env");
 }
+
+// The tests use RESEND_API_KEY to read the emails the app sends. Registering
+// it makes e2e redact it from reports, traces, logs and model input.
+registerProviderKey("resend", process.env.RESEND_API_KEY);
 
 const config: E2EConfig = {
 	// Your ChatGPT subscription serves the model; sign in once with `e2e login openai`, `e2e models openai` lists the ids.
@@ -29,6 +34,12 @@ const config: E2EConfig = {
 						command: {
 							executable: "npx",
 							args: ["next", "dev", "--port", "{port}"],
+							// The app only receives the variables listed here.
+							inheritEnv: [
+								"RESEND_API_KEY",
+								"RESEND_FROM_EMAIL",
+								"SESSION_SECRET",
+							],
 							startupTimeout: 120_000,
 							log: ".e2e/logs/app.log",
 						},
