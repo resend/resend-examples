@@ -1,14 +1,8 @@
 # Neon Managed Better Auth + Resend Examples
 
-Send [Neon Managed Better Auth](https://neon.com/docs/auth/overview) emails with [Resend](https://resend.com) and [React Email](https://react.email), using a Next.js 16 webhook handler.
+Send [Neon Managed Better Auth](https://neon.com/docs/auth/overview) emails with [Resend](https://resend.com) and [React Email](https://react.email) from a Next.js webhook.
 
-When you subscribe to the `send.otp` and `send.magic_link` webhook events, Managed Better Auth stops sending its built-in emails and calls your webhook instead. This app verifies the webhook signature and sends the code or link with your own templates.
-
-## Prerequisites
-
-- Node.js 22+ (LTS) and pnpm
-- A Neon project with Managed Better Auth enabled
-- A [Resend API key](https://resend.com/api-keys) and a [verified domain](https://resend.com/domains)
+When you subscribe to the `send.otp` and `send.magic_link` webhook events, Managed Better Auth skips its default emails and calls this webhook instead. The webhook verifies the signature and sends the code or link with Resend.
 
 ## Setup
 
@@ -18,90 +12,38 @@ cp .env.example .env
 # Edit .env with your Resend API key, sender, and Neon Auth URL
 ```
 
-| Variable             | Description                                                                                  |
-| -------------------- | -------------------------------------------------------------------------------------------- |
-| `RESEND_API_KEY`     | Your Resend API key                                                                          |
-| `EMAIL_FROM`         | Sender on your verified domain, e.g. `Acme <no-reply@auth.example.com>`                      |
-| `NEON_AUTH_BASE_URL` | Auth URL from the Neon Console (**Settings** > **Better Auth** > **Project Info**), used to fetch the JWKS |
-
-### Use a sending subdomain
-
-Send auth emails from a subdomain such as `auth.example.com` instead of your root domain. It keeps the reputation of sign-in emails separate from your other email. Add `auth.example.com` as a domain in [Resend](https://resend.com/domains), add its DNS records, and set `EMAIL_FROM` to an address on it.
+Send from a subdomain such as `mail.example.com`, [verified in Resend](https://resend.com/domains), so auth email doesn't affect your root domain's reputation.
 
 ## Run
 
 ```bash
 pnpm dev
-```
-
-Managed Better Auth only delivers webhooks to public HTTPS URLs, so expose the app with a tunnel when testing locally:
-
-```bash
 ngrok http 3000
 ```
 
-Preview the email templates:
+Managed Better Auth only calls public HTTPS URLs, so use a tunnel such as ngrok locally.
 
-```bash
-pnpm email:dev
-```
-
-## Subscribe to the webhook events
-
-In the [Neon Console](https://console.neon.tech), go to **Settings** > **Better Auth** > **Webhooks**:
-
-1. Enable webhook delivery.
-2. Set the **Webhook URL** to `https://<your-app>/api/auth-webhook` (your ngrok URL when testing locally).
-3. Select the `send.otp` and `send.magic_link` events.
-4. Save.
-
-Or use the Neon CLI:
-
-```bash
-neon neon-auth config webhook update --enabled \
-  --url https://<your-app>/api/auth-webhook \
-  --enabled-events send.otp send.magic_link
-```
-
-Then sign in with an email code or magic link, or request a password reset, from your app. The email arrives from your Resend domain.
+In the [Neon Console](https://console.neon.tech), go to **Settings** > **Better Auth** > **Webhooks**, set the URL to `https://<your-app>/api/webhooks/neon`, and subscribe to `send.otp` and `send.magic_link`. Sign in with an email code or magic link, or reset a password, and the email arrives from Resend.
 
 ## API Endpoints
 
-- `POST /api/auth-webhook` - Receive Managed Better Auth webhook events
-
-The handler verifies the Ed25519 signature on the raw body before parsing it, rejects timestamps older than 5 minutes, and sends one of these templates:
-
-| Event             | Type                                                | Template                   |
-| ----------------- | --------------------------------------------------- | -------------------------- |
-| `send.otp`        | `sign-in`, `email-verification`, `forget-password`  | `emails/sign-in-code.tsx`  |
-| `send.magic_link` | `sign-in`                                           | `emails/magic-link.tsx`    |
-| `send.magic_link` | `email-verification`                                | `emails/verification.tsx`  |
-| `send.magic_link` | `forget-password`                                   | `emails/password-reset.tsx`|
-
-It uses the webhook's `event_id` as the Resend idempotency key, so Neon's retries don't send duplicates. Other events return `200` and are ignored. An invalid signature returns `401`, and a failed send returns `502` so Neon retries.
+- `POST /api/webhooks/neon` - Receive `send.otp` and `send.magic_link` events and send the email
 
 ## Simpler alternative: Custom SMTP
 
-If you only need emails to come from your own domain and don't need custom templates, skip the webhook and point Managed Better Auth at Resend's SMTP server. Neon keeps sending its default templates, through Resend.
+To send Neon's default emails from your own domain without a webhook, set Resend as the SMTP provider:
 
-In the Neon Console, go to **Settings** > **Better Auth**, select **Custom SMTP provider**, and enter:
+```bash
+neon neon-auth config email-provider update --type standard --host smtp.resend.com --port 465 --username resend --password "$RESEND_API_KEY" --sender-email auth@mail.example.com --sender-name "Acme"
+```
 
-| Field        | Value                                   |
-| ------------ | --------------------------------------- |
-| Host         | `smtp.resend.com`                       |
-| Port         | `465`                                   |
-| Username     | `resend`                                |
-| Password     | Your Resend API key                     |
-| Sender email | An address on your verified domain, e.g. `no-reply@auth.example.com` |
-| Sender name  | Your app name                           |
+Or in the Neon Console under **Settings** > **Better Auth**, choose **Custom SMTP provider**: host `smtp.resend.com`, port `465`, username `resend`, and your Resend API key as the password.
 
 ## Resources
 
-- [Customizing Managed Better Auth with Webhooks (Next.js)](https://neon.com/guides/neon-auth-webhooks-nextjs)
+- [Customizing Managed Better Auth with webhooks (Next.js)](https://neon.com/guides/neon-auth-webhooks-nextjs)
 - [Customize emails](https://neon.com/docs/auth/guides/customize-emails)
-- [Managed Better Auth webhooks reference](https://neon.com/docs/auth/guides/webhooks)
-- [Resend SMTP](https://resend.com/docs/send-with-smtp)
-- [React Email](https://react.email)
+- [Send email with Resend (Neon docs)](https://neon.com/docs/guides/resend)
 
 ## Contributing
 

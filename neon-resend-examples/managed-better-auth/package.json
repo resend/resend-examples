@@ -8,23 +8,20 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check .",
-    "lint:fix": "biome check . --write",
-    "email:dev": "email dev --dir emails"
+    "lint": "biome check ."
   },
   "dependencies": {
-    "@react-email/components": "1.0.7",
     "next": "16.5.1",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "resend": "^6.24.0"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-email": "6.11.20",
+    "resend": "^6.43.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.13",
+    "@biomejs/biome": "2.6.10",
     "@types/node": "22.20.8",
-    "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3",
-    "react-email": "3.0.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "typescript": "5.9.3"
   },
   "engines": {
