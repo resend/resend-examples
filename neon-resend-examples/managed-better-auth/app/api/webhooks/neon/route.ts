@@ -7,6 +7,17 @@ export async function POST(request: Request) {
     const rawBody = await request.text();
     const payload = await verifyNeonWebhook(rawBody, request.headers);
 
+    // This example only sends email. A 4xx tells Neon not to retry.
+    if (
+      payload.event_type === 'send.otp' &&
+      payload.event_data?.delivery_preference === 'sms'
+    ) {
+      return Response.json(
+        { error: 'SMS codes are not supported' },
+        { status: 400 },
+      );
+    }
+
     if (
       payload.event_type === 'send.otp' ||
       payload.event_type === 'send.magic_link'
