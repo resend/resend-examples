@@ -1,0 +1,27 @@
+{
+  "name": "neon-functions-resend-examples",
+  "version": "1.0.0",
+  "description": "Send email with Resend from a Neon Function",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "neon dev",
+    "deploy": "neon deploy --env .env.local",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check . --write"
+  },
+  "dependencies": {
+    "@neon/config": "1.14.20",
+    "@neon/env": "2.1.23",
+    "resend": "^6.24.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.13",
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
