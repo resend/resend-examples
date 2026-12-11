@@ -7,9 +7,9 @@ When you subscribe to the `send.otp` and `send.magic_link` webhook events, Manag
 ## Setup
 
 ```bash
-pnpm install
-cp .env.example .env
-# Edit .env with your Resend API key, sender, and Neon Auth URL
+npm install
+cp .env.example .env.local
+# Edit .env.local with your Resend API key, sender, and Neon Auth URL
 ```
 
 Send from a subdomain such as `mail.example.com`, [verified in Resend](https://resend.com/domains), so auth email doesn't affect your root domain's reputation.
@@ -17,7 +17,7 @@ Send from a subdomain such as `mail.example.com`, [verified in Resend](https://r
 ## Run
 
 ```bash
-pnpm dev
+npm run dev
 ngrok http 3000
 ```
 

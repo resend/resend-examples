@@ -11,7 +11,7 @@ Each folder is its own package. See its README for setup:
 
 ```bash
 cd functions            # or managed-better-auth
-pnpm install
+npm install
 ```
 
 ## API Endpoints
