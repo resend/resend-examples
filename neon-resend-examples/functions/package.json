@@ -9,14 +9,14 @@
     "lint": "biome check ."
   },
   "dependencies": {
-    "@neon/config": "1.14.20",
-    "@neon/env": "2.1.23",
-    "resend": "^6.43.2"
+    "@neon/config": "latest",
+    "@neon/env": "latest",
+    "resend": "latest"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@types/node": "24.19.5",
-    "typescript": "5.9.3"
+    "@biomejs/biome": "latest",
+    "@types/node": "latest",
+    "typescript": "latest"
   },
   "engines": {
     "node": ">=22.0.0"
