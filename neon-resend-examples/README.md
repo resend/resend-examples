@@ -14,6 +14,8 @@ cd functions            # or managed-better-auth
 npm install
 ```
 
+The sender variable is `RESEND_FROM` in `functions` and `EMAIL_FROM` in `managed-better-auth`, matching the Neon template and guide each example follows.
+
 ## API Endpoints
 
 - `functions`: `POST /send` - Send an email

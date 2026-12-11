@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     // Messages can include values from the request, so strip line breaks.
     console.error('Webhook error:', message.replace(/\n|\r/g, ''));
     return Response.json(
-      { error: message },
+      { error: 'Webhook failed' },
       { status: message.includes('signature') ? 400 : 500 },
     );
   }
