@@ -28,6 +28,7 @@ Choose your language/framework and follow the setup instructions in each folder:
 | **Astro**                | [`/astro-resend-examples`](/astro-resend-examples/)                         | Astro                                   |
 | **RedwoodJS**            | [`/redwoodjs-resend-examples`](/redwoodjs-resend-examples/)                 | RedwoodJS                               |
 | **TanStack Start**       | [`/tanstack-resend-examples`](/tanstack-resend-examples/)                   | TanStack Start                          |
+| **Neon**                 | [`/neon-resend-examples`](/neon-resend-examples/)                           | Neon Functions, Managed Better Auth     |
 | **e2e**                  | [`/e2e-resend-examples/typescript`](/e2e-resend-examples/typescript/)       | End to end testing with Next.js and e2e |
 
 ## Examples Included
