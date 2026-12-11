@@ -29,7 +29,8 @@ const OTP_TITLES: Record<string, string> = {
 let resend: Resend | undefined;
 
 function error(message: string, status: number) {
-  console.error(`[auth-webhook] ${status}: ${message}`);
+  // Messages can include values from the request, so strip line breaks.
+  console.error(`[auth-webhook] ${status}: ${message.replace(/[\r\n]/g, ' ')}`);
   return Response.json({ error: message }, { status });
 }
 
