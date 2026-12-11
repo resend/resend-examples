@@ -2,54 +2,22 @@
 
 Examples of sending email with [Resend](https://resend.com) from [Neon](https://neon.com).
 
-| Folder                                         | What it shows                                                                                  |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [`functions`](./functions/)                     | A Neon Function that sends email with Resend, based on Neon's `resend-email` template          |
-| [`managed-better-auth`](./managed-better-auth/) | A Next.js webhook that sends Neon Managed Better Auth emails with Resend and React Email       |
+- [`functions`](./functions/) - A Neon Function that sends email with Resend
+- [`managed-better-auth`](./managed-better-auth/) - A Next.js webhook that sends Neon Managed Better Auth emails with React Email
 
 ## Setup
 
-Each folder is its own package with its own `.env.example`:
+Each folder is its own package. See its README for setup:
 
 ```bash
-cd managed-better-auth
-cp .env.example .env
+cd functions            # or managed-better-auth
 pnpm install
 ```
 
-The Functions example keeps its variables in `.env.local`, which `neon link` creates. Add the Resend values from `.env.example` to it:
+## API Endpoints
 
-```bash
-cd functions
-pnpm install
-neon link
-```
-
-## Functions
-
-```bash
-cd functions
-pnpm dev                       # neon dev
-neon deploy --env .env.local
-neon functions get resendemail
-```
-
-- `POST /send` - Send an email (`{ "to": "...", "subject": "...", "html": "...", "text": "...", "replyTo": "..." }`, Bearer token required)
-- `POST /scheduled` - Send a scheduled email (Function Triggers only)
-
-See [`functions/README.md`](./functions/README.md).
-
-## Managed Better Auth
-
-```bash
-cd managed-better-auth
-pnpm dev
-pnpm email:dev
-```
-
-- `POST /api/auth-webhook` - Receive `send.otp` and `send.magic_link` webhook events
-
-See [`managed-better-auth/README.md`](./managed-better-auth/README.md).
+- `functions`: `POST /send` - Send an email
+- `managed-better-auth`: `POST /api/webhooks/neon` - Send Managed Better Auth emails
 
 ## Contributing
 
