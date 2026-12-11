@@ -5,19 +5,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "neon dev",
-    "deploy": "neon deploy --env .env.local",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check .",
-    "lint:fix": "biome check . --write"
+    "lint": "biome check ."
   },
   "dependencies": {
     "@neon/config": "1.14.20",
     "@neon/env": "2.1.23",
-    "resend": "^6.24.0"
+    "resend": "^6.43.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.13",
+    "@biomejs/biome": "2.6.10",
     "@types/node": "24.19.5",
     "typescript": "5.9.3"
   },

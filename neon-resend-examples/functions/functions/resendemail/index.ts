@@ -82,62 +82,6 @@ async function readJson(request: Request): Promise<ParsedBody> {
   }
 }
 
-// Scheduled Function Triggers POST here without credentials. Neon strips
-// client-supplied X-Neon-* headers, so this header proves the call is a trigger.
-async function handleScheduled(request: Request): Promise<Response> {
-  if (request.method !== 'POST') {
-    return jsonError('Use POST', 405);
-  }
-
-  const invocationId = request.headers.get('x-neon-trigger-invocation-id');
-  if (!invocationId) {
-    return jsonError('Not a trigger call', 401);
-  }
-
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM;
-  const to = process.env.RESEND_SCHEDULE_TO;
-  if (!apiKey || !from || !isEmail(to)) {
-    return jsonError('Scheduled email is not configured', 503);
-  }
-
-  const parsed = await readJson(request);
-  if ('error' in parsed) {
-    return jsonError(parsed.error, parsed.status);
-  }
-  const data = parsed.body.data;
-  const scheduledAt =
-    isRecord(data) && typeof data.scheduled_at === 'string'
-      ? data.scheduled_at
-      : new Date().toISOString();
-
-  try {
-    // Triggers can deliver the same occurrence more than once.
-    const { data: sent, error } = await getClient(apiKey).emails.send(
-      {
-        from,
-        to,
-        subject: 'Scheduled email from Neon',
-        text: `This email was sent by a Neon Function Trigger scheduled for ${scheduledAt}.`,
-      },
-      { idempotencyKey: `neon-trigger/${invocationId}` },
-    );
-
-    if (error) {
-      console.error('[resend-email] Resend rejected the message:', error);
-      return Response.json(
-        { error: 'Resend rejected the message', name: error.name },
-        { status: 502 },
-      );
-    }
-
-    return Response.json({ id: sent?.id ?? null }, { status: 200 });
-  } catch (error) {
-    console.error('[resend-email] send failed:', error);
-    return jsonError('Could not send the email', 502);
-  }
-}
-
 export default {
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
@@ -149,16 +93,9 @@ export default {
 
       return Response.json({
         name: 'Send email with Resend',
-        routes: [
-          'POST /send  { to, subject, html?, text?, replyTo? }',
-          'POST /scheduled  (Function Trigger only)',
-        ],
+        routes: ['POST /send  { to, subject, html?, text?, replyTo? }'],
         note: 'Send Authorization: Bearer <RESEND_FUNCTION_TOKEN> with every POST /send request.',
       });
-    }
-
-    if (url.pathname === '/scheduled') {
-      return handleScheduled(request);
     }
 
     if (url.pathname !== '/send') {
