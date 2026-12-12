@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Neon
+.neon
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+
+# TypeScript
+*.tsbuildinfo
