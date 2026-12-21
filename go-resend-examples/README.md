@@ -16,7 +16,7 @@ go mod tidy
 # Copy environment variables
 cp .env.example .env
 
-# Add your Resend API key to .env
+# Set RESEND_API_KEY in .env (read server-side; never commit .env)
 ```
 
 ## Examples
@@ -112,11 +112,13 @@ package main
 
 import (
     "fmt"
+    "os"
+
     "github.com/resend/resend-go/v2"
 )
 
 func main() {
-    client := resend.NewClient("re_xxxxxxxxx")
+    client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
     params := &resend.SendEmailRequest{
         From:    "Acme <onboarding@resend.dev>",

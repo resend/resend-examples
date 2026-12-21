@@ -21,7 +21,7 @@ pip install -r requirements.txt
 # Copy environment variables
 cp .env.example .env
 
-# Add your Resend API key to .env
+# Set RESEND_API_KEY in .env (read server-side; never commit .env)
 ```
 
 ## Examples
@@ -129,9 +129,11 @@ curl -X POST http://localhost:8001/send \
 ## Quick Usage
 
 ```python
+import os
+
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 result = resend.Emails.send({
     "from": "Acme <onboarding@resend.dev>",

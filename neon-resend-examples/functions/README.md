@@ -25,7 +25,7 @@ cp .env.example .env.local
 Edit `.env.local` with your Resend values. The function doesn't use the Neon variables `neon link` may have written there. The token must be at least 32 characters; generate one with `openssl rand -hex 32`.
 
 ```bash
-RESEND_API_KEY=re_your_api_key
+RESEND_API_KEY=re_xxxxxxxxx
 RESEND_FROM="Acme <hello@mail.example.com>"
 RESEND_FUNCTION_TOKEN=your_random_token
 ```

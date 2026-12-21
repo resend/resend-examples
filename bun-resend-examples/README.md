@@ -9,7 +9,7 @@ Examples of sending emails and managing contacts with [Resend](https://resend.co
 
 ## Setup
 
-1. Copy the environment file and fill in your values:
+1. Copy the environment file and set `RESEND_API_KEY` (read server-side; never commit `.env`):
 
 ```bash
 cp .env.example .env

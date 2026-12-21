@@ -19,7 +19,7 @@ npm install
 # Copy environment variables
 cp ../.env.example .env
 
-# Add your Resend API key to .env
+# Set RESEND_API_KEY in .env (read server-side; never commit .env)
 ```
 
 ## Standalone Examples
@@ -92,7 +92,7 @@ npm run dev
 ```typescript
 import { Resend } from "resend";
 
-const resend = new Resend("re_xxxxxxxxx");
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.emails.send({
   from: "Acme <onboarding@resend.dev>",
