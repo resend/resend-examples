@@ -17,7 +17,7 @@ composer install
 # Copy environment variables
 cp .env.example .env
 
-# Add your Resend API key to .env
+# Set RESEND_API_KEY in .env (read server-side; never commit .env)
 ```
 
 ## Examples
@@ -117,7 +117,7 @@ require 'vendor/autoload.php';
 
 use Resend\Resend;
 
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $result = $resend->emails->send([
     'from' => 'Acme <onboarding@resend.dev>',

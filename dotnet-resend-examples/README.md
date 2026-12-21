@@ -16,7 +16,7 @@ dotnet restore
 # Copy environment variables
 cp .env.example .env
 
-# Add your Resend API key to .env
+# Set RESEND_API_KEY in .env (read server-side; never commit .env)
 ```
 
 ## Examples
@@ -112,7 +112,9 @@ curl -X POST http://localhost:3001/send \
 ```csharp
 using Resend;
 
-var client = ResendClient.Create("re_xxxxxxxxx");
+var apiKey = Environment.GetEnvironmentVariable("RESEND_API_KEY")
+    ?? throw new InvalidOperationException("RESEND_API_KEY environment variable is required");
+var client = ResendClient.Create(apiKey);
 
 var message = new EmailMessage
 {

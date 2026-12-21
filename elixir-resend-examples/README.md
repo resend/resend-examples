@@ -16,7 +16,7 @@ mix deps.get
 # Copy environment variables
 cp .env.example .env
 
-# Add your Resend API key to .env
+# Set RESEND_API_KEY in .env (read server-side; never commit .env)
 ```
 
 ## Examples
@@ -95,8 +95,8 @@ curl -X POST http://localhost:4000/send \
 ## Quick Usage
 
 ```elixir
-# In your config:
-config :resend, api_key: "re_xxxxxxxxx"
+# In config/runtime.exs:
+config :resend, api_key: System.fetch_env!("RESEND_API_KEY")
 
 # Send an email:
 {:ok, %{"id" => id}} = Resend.Emails.send(%{

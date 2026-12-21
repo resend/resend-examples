@@ -8,7 +8,7 @@ Each variant is a complete Nuxt 3 application with server API routes and Vue 3 p
 
 ```bash
 cp .env.example .env
-# Edit .env with your Resend API key and configuration
+# Set RESEND_API_KEY and other values in .env (read server-side; never commit .env)
 ```
 
 ## TypeScript
