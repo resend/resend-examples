@@ -8,6 +8,10 @@ const event = { type: "email.received", data: { email_id: emailId } };
 const input = Buffer.from(JSON.stringify({ emailId }));
 const read = () => queue.readJobStatusChecked(id, input);
 
+if (process.argv.length > 3) {
+  throw new Error("This trial only uses msg_example123. Read other deliveries with result-checked.");
+}
+
 switch (process.argv[2]) {
   case "save": {
     // Discard the response after saving. A second write would fail this test.

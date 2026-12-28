@@ -66,3 +66,14 @@ app.use(express.json());
 Point the `email.received` webhook at `POST /inbound`. [Verify the raw request](https://resend.com/docs/dashboard/webhooks/verify-webhooks-requests) before parsing. For a received email, HTTP 200 confirms the save. HTTP 409 signals a conflicting save. HTTP 503 means the app could not confirm the save. If the reply was lost, the app checks once before responding.
 
 Run `node first-job/worker.mjs serve` separately. If a lookup fails, inspect the pending job and check API access before restarting. A worker may repeat reads after a crash. Keep this check free of side effects.
+
+## Read one delivery without replaying it
+
+`trial.mjs` only checks the sample. Run this beside `first-job/` on the worker host. For another delivery, replace `msg_example123` with the verified webhook’s `svix-id` and the UUID with its `data.email_id`.
+
+```bash
+printf '%s' '{"emailId":"11111111-1111-4111-8111-111111111111"}' |
+  node first-job/worker.mjs result-checked msg_example123
+```
+
+Keep the JSON exactly as saved, with no trailing newline. Expect the saved count, byte total and `overLimit` flag. If pending, read again later. On a mismatch, check the original event and queue before doing anything else.
