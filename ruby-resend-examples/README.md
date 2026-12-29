@@ -17,7 +17,7 @@ bundle install
 # Copy environment variables
 cp .env.example .env
 
-# Add your Resend API key to .env
+# Set RESEND_API_KEY in .env (read server-side; never commit .env)
 ```
 
 ## Examples
@@ -118,7 +118,7 @@ curl -X POST http://localhost:3000/send \
 ```ruby
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 # Send a basic email
 result = Resend::Emails.send({

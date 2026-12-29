@@ -8,7 +8,7 @@ This is a full-stack Remix app with both API routes and UI pages.
 
 ```bash
 cp .env.example .env
-# Edit .env with your Resend API key and configuration
+# Set RESEND_API_KEY and other values in .env (read server-side; never commit .env)
 ```
 
 ## TypeScript

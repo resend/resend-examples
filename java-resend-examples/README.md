@@ -17,7 +17,7 @@ mvn compile
 # Copy environment variables
 cp .env.example .env
 
-# Add your Resend API key to .env
+# Set RESEND_API_KEY in .env (read server-side; never commit .env)
 ```
 
 ## Examples
@@ -119,7 +119,7 @@ curl -X POST http://localhost:3000/send \
 import com.resend.Resend;
 import com.resend.services.emails.model.CreateEmailOptions;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(System.getenv("RESEND_API_KEY"));
 
 CreateEmailOptions params = CreateEmailOptions.builder()
         .from("Acme <onboarding@resend.dev>")

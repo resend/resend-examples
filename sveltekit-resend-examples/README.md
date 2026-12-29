@@ -29,7 +29,7 @@ cd javascript
 npm install
 ```
 
-3. Copy `.env.example` to `.env` and fill in your values:
+3. Copy `.env.example` to `.env` and set `RESEND_API_KEY`. It's imported from `$env/static/private` in `src/lib/server/`, so it never reaches the browser. Never commit `.env`:
 
 ```bash
 cp ../.env.example .env

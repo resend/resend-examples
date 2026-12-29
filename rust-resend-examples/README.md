@@ -16,7 +16,7 @@ cargo build
 # Copy environment variables
 cp .env.example .env
 
-# Add your Resend API key to .env
+# Set RESEND_API_KEY in .env (read server-side; never commit .env)
 ```
 
 ## Examples
@@ -108,7 +108,8 @@ use resend_rs::Resend;
 
 #[tokio::main]
 async fn main() {
-    let resend = Resend::new("re_xxxxxxxxx");
+    let api_key = std::env::var("RESEND_API_KEY").expect("RESEND_API_KEY environment variable is required");
+    let resend = Resend::new(&api_key);
 
     let email = CreateEmailBaseOptions::new(
         "Acme <onboarding@resend.dev>",
