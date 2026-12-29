@@ -115,9 +115,8 @@ curl -X POST http://localhost:8081/send \
 <?php
 require 'vendor/autoload.php';
 
-use Resend\Resend;
-
-$resend = Resend::client(getenv('RESEND_API_KEY'));
+Dotenv\Dotenv::createImmutable(__DIR__)->safeLoad();
+$resend = Resend::client($_ENV['RESEND_API_KEY'] ?? getenv('RESEND_API_KEY'));
 
 $result = $resend->emails->send([
     'from' => 'Acme <onboarding@resend.dev>',

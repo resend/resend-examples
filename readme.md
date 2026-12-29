@@ -71,7 +71,7 @@ The e2e tests only have one example that shows how to test email verification wi
 
 3. **Choose your language** and follow the README in that folder
 
-4. **Configure your environment**: copy the example's `.env.example` to `.env` and set `RESEND_API_KEY`. Every example reads the key from the environment on the server, so never hardcode it, expose it to browser code, or commit your `.env` file
+4. **Set `RESEND_API_KEY` on the server.** If the example loads a local `.env` file, copy `.env.example` and follow the setup instructions in that folder. When copying a standalone snippet, set the variable in the process that runs it. Keep the key out of source code, Git, and the browser.
 
 5. **Run the examples** and explore!
 
