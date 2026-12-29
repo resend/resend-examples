@@ -58,6 +58,8 @@ node examples/double-optin-subscribe.js user@example.com "John Doe"
 node examples/double-optin-webhook.js
 ```
 
+Try the standalone [inbound attachment worker](javascript/examples/inbound-worker) to handle a repeated webhook and check attachment sizes after the server stops. The trial uses sample data and needs no Resend account.
+
 ## Express Application
 
 ### TypeScript
@@ -114,7 +116,7 @@ express-resend-examples/
 │   ├── package.json
 │   └── tsconfig.json
 ├── javascript/
-│   ├── examples/                    # 12 standalone examples
+│   ├── examples/                    # Standalone examples and inbound worker
 │   ├── src/index.js                 # Express app
 │   └── package.json
 ├── .env.example
