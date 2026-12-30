@@ -13,6 +13,14 @@ const { data, error } = await resend.emails.send({
   from,
   to: ["delivered@resend.dev"],
   subject: "Email from Template",
+  template: {
+    id: templateId,
+    variables: {
+      name: "John Doe",
+      company: "Acme Inc",
+      action_url: "https://example.com/dashboard",
+    },
+  },
 });
 
 if (error) {

@@ -1,5 +1,6 @@
-use resend_rs::types::CreateEmailBaseOptions;
+use resend_rs::types::{CreateEmailBaseOptions, EmailTemplate};
 use resend_rs::Resend;
+use serde_json::json;
 
 #[tokio::main]
 async fn main() {
@@ -14,8 +15,13 @@ async fn main() {
     // Send email using a Resend hosted template
     // Template variables must match exactly (case-sensitive)
     // Do not use html or text when using a template
-    // Note: Check the latest Rust SDK docs for template support syntax
-    let email = CreateEmailBaseOptions::new(&from, ["delivered@resend.dev"], "Email from Template - Rust Example");
+    let template = EmailTemplate::new(&template_id)
+        .with_variable("name", json!("John Doe"))
+        .with_variable("company", json!("Acme Inc"))
+        .with_variable("action_url", json!("https://example.com/dashboard"));
+
+    let email = CreateEmailBaseOptions::new(&from, ["delivered@resend.dev"], "Email from Template - Rust Example")
+        .with_template(template);
 
     match resend.emails.send(email).await {
         Ok(response) => {

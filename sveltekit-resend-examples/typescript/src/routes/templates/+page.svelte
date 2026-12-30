@@ -86,14 +86,12 @@ export const POST: RequestHandler = async ({ request }) => {
     from: EMAIL_FROM,
     to: [body.to],
     subject: 'Template Email',
-    react: undefined,
-    html: '',
-    headers: {
-      'X-Resend-Template-Id': body.templateId,
+    // Do not use html, text or react when using a template
+    template: {
+      id: body.templateId,
+      // Variable names must match the template exactly (case-sensitive)
+      variables: body.data || {},
     },
-    ...(body.data && Object.keys(body.data).length > 0
-      ? { tags: [{ name: 'data', value: JSON.stringify(body.data) }] }
-      : {}),
   });
 
   if (error) {
