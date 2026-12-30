@@ -22,6 +22,14 @@ export async function action({ request }: ActionFunctionArgs) {
     from,
     to: [to],
     subject: subject || "Email from Template",
+    template: {
+      id: templateId,
+      variables: {
+        name: "John Doe",
+        company: "Acme Inc",
+        action_url: "https://example.com/dashboard",
+      },
+    },
   });
 
   if (error) {

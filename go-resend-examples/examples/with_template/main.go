@@ -36,15 +36,15 @@ func main() {
 		From:    from,
 		To:      []string{"delivered@resend.dev"},
 		Subject: "Email from Template - Go Example",
+		Template: &resend.EmailTemplate{
+			Id: templateID,
+			Variables: map[string]any{
+				"name":       "John Doe",
+				"company":    "Acme Inc",
+				"action_url": "https://example.com/dashboard",
+			},
+		},
 	}
-
-	// Note: Template support in the Go SDK uses the Headers field
-	// to pass template_id. Check the latest SDK docs for the
-	// recommended approach for your version.
-	// For now, this example shows the basic send pattern.
-	// When templates are fully supported in the Go SDK struct,
-	// you would set params.TemplateId and params.TemplateVariables.
-	_ = templateID
 
 	sent, err := client.Emails.Send(params)
 	if err != nil {

@@ -26,6 +26,14 @@ export async function action({ request }) {
     from,
     to: [to],
     subject: subject || "Email from Template",
+    template: {
+      id: templateId,
+      variables: {
+        name: "John Doe",
+        company: "Acme Inc",
+        action_url: "https://example.com/dashboard",
+      },
+    },
   });
 
   if (error) {
@@ -84,7 +92,11 @@ const { data, error } = await resend.emails.send({
   from: "Acme <onboarding@resend.dev>",
   to: ["delivered@resend.dev"],
   subject: "Email from Template",
-  // Template variables must match exactly (case-sensitive)
+  template: {
+    id: process.env.RESEND_TEMPLATE_ID,
+    // Template variables must match exactly (case-sensitive)
+    variables: { name: "John Doe" },
+  },
 });`}</pre>
       </div>
     </div>

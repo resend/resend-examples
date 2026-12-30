@@ -24,7 +24,13 @@ public static class WithTemplate
             Subject = "Email from Template - .NET Example",
             Template = new EmailMessageTemplate
             {
-                TemplateId = templateId
+                TemplateId = templateId,
+                Variables = new Dictionary<string, object>
+                {
+                    ["name"] = "John Doe",
+                    ["company"] = "Acme Inc",
+                    ["action_url"] = "https://example.com/dashboard"
+                }
             }
         };
 

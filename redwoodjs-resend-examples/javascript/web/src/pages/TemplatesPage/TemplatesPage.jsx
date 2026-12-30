@@ -72,6 +72,11 @@ const { data, error } = await resend.emails.send({
   to: ["delivered@resend.dev"],
   subject: "Email from Template",
   // Do not use html or text when using a template
+  template: {
+    id: process.env.RESEND_TEMPLATE_ID,
+    // Template variables must match exactly (case-sensitive)
+    variables: { name: "John Doe" },
+  },
 });`}</pre>
       </div>
     </>
